@@ -6,20 +6,55 @@
   <meta name="author" content="Visual Security System Information Technology Solutions (VSS-IT)">
   <meta name="description" content="MantaFlow is VSS-IT’s multi-model AI orchestration platform and software project workspace, from planning through production review.">
   <title>MantaFlow | VSS-IT</title>
-  <style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui;color:#17314a;background:#f3f6f8}main,nav,footer{width:min(1120px,calc(100% - 36px));margin:auto}header{background:#102b43;color:#fff;padding:18px 0 54px}nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}nav strong{margin-right:auto}a{color:#075966}header a{color:#c8f3e9}header section{width:min(1120px,calc(100% - 36px));margin:58px auto 0}h1{font-size:clamp(36px,7vw,72px);line-height:1.05;max-width:800px;margin:0 0 20px}header p{max-width:650px;color:#dce8f0;font-size:19px}h2{margin:42px 0 12px}h3{margin:20px 0 10px}article h3,article h4{margin:0}article p{margin:6px 0 0}article small{display:block;color:#075966;font-weight:700;margin-top:8px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}article,.box{background:white;border:1px solid #d9e3eb;border-radius:12px;padding:16px}.scroll{overflow:auto}table{width:100%;min-width:590px;border-collapse:collapse;background:white}td,th{padding:9px 12px;border-bottom:1px solid #d9e3eb;text-align:left;vertical-align:top}.window{background:#cdeee6;color:#044a48;font-weight:750}footer{margin-top:40px;padding:20px 0;border-top:1px solid #ccdbe5;font-size:14px}a:focus-visible{outline:2px solid #095f67;outline-offset:4px}</style>
+  <link rel="canonical" href="https://tishriclarin.github.io/mantaflow/">
+  <link rel="icon" type="image/jpeg" href="./assets/mantaflow-icon.jpeg">
+  <meta property="og:title" content="MantaFlow | VSS-IT">
+  <meta property="og:description" content="A multi-model AI resource pool and software project workspace with an approved desktop UI design.">
+  <meta property="og:image" content="https://tishriclarin.github.io/mantaflow/assets/mantaflow-icon.jpeg">
+  <style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui;color:#17314a;background:#f3f6f8}main,nav,footer{width:min(1120px,calc(100% - 36px));margin:auto}header{background:#102b43;color:#fff;padding:18px 0 54px}nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}nav strong{margin-right:auto}a{color:#075966}header a{color:#c8f3e9}header section{width:min(1120px,calc(100% - 36px));margin:58px auto 0}h1{font-size:clamp(36px,7vw,72px);line-height:1.05;max-width:800px;margin:0 0 20px}header p{max-width:650px;color:#dce8f0;font-size:19px}h2{margin:42px 0 12px}h3{margin:20px 0 10px}article h3,article h4{margin:0}article p{margin:6px 0 0}article small{display:block;color:#075966;font-weight:700;margin-top:8px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}article,.box{background:white;border:1px solid #d9e3eb;border-radius:12px;padding:16px}.scroll{overflow:auto}table{width:100%;min-width:590px;border-collapse:collapse;background:white}td,th{padding:9px 12px;border-bottom:1px solid #d9e3eb;text-align:left;vertical-align:top}.window{background:#cdeee6;color:#044a48;font-weight:750}footer{margin-top:40px;padding:20px 0;border-top:1px solid #ccdbe5;font-size:14px}a:focus-visible{outline:2px solid #095f67;outline-offset:4px}
+    .project-header {
+      background: radial-gradient(ellipse at 78% 55%, #302858 0, transparent 48%), #102b43;
+    }
+    .project-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(96px, 22vw, 220px);
+      gap: clamp(24px, 6vw, 84px);
+      align-items: center;
+    }
+    .project-hero img { display: block; width: 100%; height: auto; border-radius: 22%; }
+    .project-hero .project-status { color: #b9d8e7; font-size: 0.94rem; margin: 0 0 12px; }
+    .project-hero a { display: inline-block; margin-top: 8px; font-weight: 700; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .gallery figure { margin: 0; background: #fff; border: 1px solid #d9e3eb; border-radius: 12px; }
+    .gallery a, .gallery img { display: block; }
+    .gallery img { width: 100%; height: auto; border-radius: 11px 11px 0 0; }
+    .gallery figcaption { padding: 14px 16px; }
+    .gallery figcaption span { display: block; margin-top: 4px; }
+    @media (max-width: 620px) {
+      .project-hero { grid-template-columns: 1fr; }
+      .project-hero img { grid-row: 1; max-width: 96px; }
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <header>
+  <header class="project-header">
     <nav aria-label="Main">
       <strong>VSS-IT</strong>
       <a href="../#products">Portfolio</a>
       <a href="#resources">AI resources and cost</a>
       <a href="#workspace">Project workspace</a>
+      <a href="#mockups">UI mockups</a>
       <a href="#status">Development status</a>
     </nav>
-    <section aria-labelledby="product-title">
-      <h1 id="product-title">MantaFlow</h1>
-      <p>A multi-model AI orchestration platform and software project workspace, from project creation through production review.</p>
+    <section class="project-hero" aria-labelledby="product-title">
+      <div>
+        <p class="project-status">VSS-IT · Desktop UI prototype</p>
+        <h1 id="product-title">MantaFlow</h1>
+        <p>Coordinate multiple AI models, manage the cost of development, and track every software project from planning through production review in one workspace.</p>
+        <a href="#mockups">View the approved interface mockups</a>
+      </div>
+      <img src="./assets/mantaflow-icon.jpeg" width="1254" height="1254" alt="MantaFlow app icon">
     </section>
   </header>
   <main>
@@ -52,9 +87,56 @@
       </article>
     </div>
 
+    <h2>Test environments and release evidence</h2>
+    <p>Project Settings declares the machines, targets, and connectors that agents can use. Work Chat shows those environments, including local and remote QEMU or GNS3 labs and native or emulated CPU targets. Outputs &amp; Sites provides previews for declared targets and marks unavailable targets when their environment goes offline.</p>
+    <p>The planned GitHub workflow keeps the approved task, branch, pull request, and test evidence linked. It routes changes through the designated integration branch and requires a final release approval before promotion to protected <code>main</code>. Test results stay attached to the commit actually tested.</p>
+
     <h2>Consistent engineering rules across models</h2>
     <p>Projects inherit the VSS-IT Engineering Plan and load their own approved goals, requirements, designs, and memory. MantaFlow’s local, provider-neutral <code>.inference</code> records give agents a shared version of the task, permissions, and acceptance criteria. Agents evaluate scope, feasibility, and impact before acting. Human reviewers resolve decisions that require approval.</p>
     <p>The workspace connects project plans, design revisions, changes in GitHub, test results, and releases. It updates progress and changelogs from verified events and keeps past test evidence linked to the commit tested, even when a lab or runner goes offline.</p>
+
+    <section aria-labelledby="mockups">
+      <h2 id="mockups">Approved desktop UI mockups</h2>
+      <p>These six <code>mantaflow-layout-1</code> references show sample workflows in the planned Debian GNOME desktop interface. Open any image to view it at full size. Some references retain earlier tab labels. The current names are <strong>Project Chat</strong> and <strong>Work Chat</strong>.</p>
+      <div class="gallery">
+        <figure>
+          <a href="./assets/dashboard-software-operations.webp" aria-label="Open full-size Dashboard &amp; Overview mockup">
+            <img src="./assets/dashboard-software-operations.webp" width="1536" height="961" alt="Dashboard &amp; Overview screen mockup" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Dashboard &amp; Overview</strong><span>Portfolio progress, test and deployment status, build queues, and infrastructure health.</span></figcaption>
+        </figure>
+        <figure>
+          <a href="./assets/project-chat-meeting-ended.webp" aria-label="Open full-size Project Chat after a meeting mockup">
+            <img src="./assets/project-chat-meeting-ended.webp" width="1536" height="961" alt="Project Chat after a meeting screen mockup" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Project Chat after a meeting</strong><span>The meeting duration, summary and draft minutes, with the standard chat composer restored.</span></figcaption>
+        </figure>
+        <figure>
+          <a href="./assets/engineering-chat.webp" aria-label="Open full-size Engineering chat mockup">
+            <img src="./assets/engineering-chat.webp" width="1536" height="961" alt="Engineering chat screen mockup" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Engineering chat</strong><span>The engineering conversation beside project, test, deployment, and Product Evolution updates.</span></figcaption>
+        </figure>
+        <figure>
+          <a href="./assets/meetings-directory.webp" aria-label="Open full-size Meetings directory mockup">
+            <img src="./assets/meetings-directory.webp" width="1536" height="961" alt="Meetings directory screen mockup" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Meetings directory</strong><span>Live and past meetings, participant details, and the option to request a host handoff.</span></figcaption>
+        </figure>
+        <figure>
+          <a href="./assets/engineering-meeting-mode.webp" aria-label="Open full-size Meeting Mode mockup">
+            <img src="./assets/engineering-meeting-mode.webp" width="1536" height="961" alt="Meeting Mode screen mockup" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Meeting Mode</strong><span>An active speaker, timed chat hold, and host transfer controls.</span></figcaption>
+        </figure>
+        <figure>
+          <a href="./assets/test-environments.webp" aria-label="Open full-size Work Chat · Test Environments mockup">
+            <img src="./assets/test-environments.webp" width="1536" height="961" alt="Work Chat · Test Environments screen mockup" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Work Chat · Test Environments</strong><span>Local and remote environments, runner availability, and context shared with authorized AI agents.</span></figcaption>
+        </figure>
+      </div>
+    </section>
 
     <h2 id="status">Development status</h2>
     <div class="box">
