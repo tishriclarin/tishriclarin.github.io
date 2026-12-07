@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Visual Security System Information Technology Solutions (VSS-IT)">
+  <meta name="description" content="MantaFlow is VSS-IT’s multi-model AI orchestration platform and software project workspace, from planning through production review.">
+  <title>MantaFlow | VSS-IT</title>
+  <style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui;color:#17314a;background:#f3f6f8}main,nav,footer{width:min(1120px,calc(100% - 36px));margin:auto}header{background:#102b43;color:#fff;padding:18px 0 54px}nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}nav strong{margin-right:auto}a{color:#075966}header a{color:#c8f3e9}header section{width:min(1120px,calc(100% - 36px));margin:58px auto 0}h1{font-size:clamp(36px,7vw,72px);line-height:1.05;max-width:800px;margin:0 0 20px}header p{max-width:650px;color:#dce8f0;font-size:19px}h2{margin:42px 0 12px}h3{margin:20px 0 10px}article h3,article h4{margin:0}article p{margin:6px 0 0}article small{display:block;color:#075966;font-weight:700;margin-top:8px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}article,.box{background:white;border:1px solid #d9e3eb;border-radius:12px;padding:16px}.scroll{overflow:auto}table{width:100%;min-width:590px;border-collapse:collapse;background:white}td,th{padding:9px 12px;border-bottom:1px solid #d9e3eb;text-align:left;vertical-align:top}.window{background:#cdeee6;color:#044a48;font-weight:750}footer{margin-top:40px;padding:20px 0;border-top:1px solid #ccdbe5;font-size:14px}a:focus-visible{outline:2px solid #095f67;outline-offset:4px}</style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <strong>VSS-IT</strong>
+      <a href="../#products">Portfolio</a>
+      <a href="#workspace">Project workspace</a>
+      <a href="#status">Development status</a>
+    </nav>
+    <section aria-labelledby="product-title">
+      <h1 id="product-title">MantaFlow</h1>
+      <p>A multi-model AI orchestration platform and software project workspace, from project creation through production review.</p>
+    </section>
+  </header>
+  <main>
+    <h2>Shared AI resources</h2>
+    <p>MantaFlow is designed to pool ChatGPT and Codex, Claude, Gemini, and approved local models. Teams can assign routine work to a suitable model and compare independent proposals for important decisions. Saved task context lets another agent continue the work when a provider is unavailable or reaches its usage limits.</p>
+    <p>Project-level visibility into AI usage, build and test compute, and infrastructure helps teams track where their investment goes. Agents can reuse approved decisions and prior work, and teams can reserve multi-model reviews for tasks where they add value. Provider participation depends on approved integrations.</p>
+
+    <h2 id="workspace">One workspace from planning to production</h2>
+    <div class="cards">
+      <article>
+        <h3>Dashboard &amp; Overview</h3>
+        <p>See all projects on one screen with milestones, development progress, test results, deployments, build queues, VMs, and runners.</p>
+      </article>
+      <article>
+        <h3>Project Chat</h3>
+        <p>Create projects, plan milestones, assign AI roles, and request repository actions for approval. VoxT meetings add voice transcripts, speaker controls, and draft summaries and minutes.</p>
+      </article>
+      <article>
+        <h3>Work Chat</h3>
+        <p>Work in a branch-specific Codex workspace with a file tree, editor, diffs, and Test-Maker evidence. Preview outgoing pull requests and open website, mobile, desktop, or terminal outputs from declared environments.</p>
+      </article>
+      <article>
+        <h3>Product Evolution</h3>
+        <p>Review improvements from contributor pushes, authorized work in progress, or research by an AI Product Evolution Lead.</p>
+      </article>
+      <article>
+        <h3>Review &amp; Delivery</h3>
+        <p>Review the approved design, code diff, and evidence for the exact tested commit. Passing checks and release approval govern promotion through the integration branch to protected main. Changed candidates require fresh review.</p>
+      </article>
+    </div>
+
+    <h2>Consistent engineering rules across models</h2>
+    <p>Projects inherit the VSS-IT Engineering Plan and load their own approved goals, requirements, designs, and memory. MantaFlow’s local, provider-neutral <code>.inference</code> records give agents a shared version of the task, permissions, and acceptance criteria. Agents evaluate scope, feasibility, and impact before acting. Human reviewers resolve decisions that require approval.</p>
+    <p>The workspace connects project plans, design revisions, changes in GitHub, test results, and releases. It updates progress and changelogs from verified events and keeps past test evidence linked to the commit tested, even when a lab or runner goes offline.</p>
+
+    <h2 id="status">Development status</h2>
+    <div class="box">
+      <p><strong>Desktop UI prototype.</strong> The first desktop workflow is designed for Rust and Debian GNOME. Runtime and provider integration are pending.</p>
+      <p>The planned RadiusCore pilot will exercise the workflow from an approved task through branch implementation, Test-Maker checks, integration review, and release approval.</p>
+    </div>
+  </main>
+  <footer>© 2026 Visual Security System Information Technology Solutions (VSS-IT). All rights reserved in VSS-IT-owned material unless a separate license applies. <a href="../rights/">Rights and attribution</a> · <a href="mailto:tclarin@visualsec.solutions">Contact VSS-IT</a></footer>
+</body>
+</html>
