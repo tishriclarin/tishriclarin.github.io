@@ -2,6 +2,7 @@
 
 This repository hosts public VSS-IT website and catalog material. Product code, internal plans, customer records and private attachments are not published in this catalog.
 
+- [Browse the software catalog](https://tishriclarin.github.io/catalog/)
 - [Project directory and public README summaries](projects/README.md)
 - [How to read progress and what can be published](projects/PUBLICATION.md)
 - [VSS-IT website](https://www.visualsec.solutions/)
