@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Contribute or get updates | VSS-IT</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eff5f7;color:#18374d;font:16px/1.52 system-ui,sans-serif}main{width:min(710px,calc(100% - 24px));margin:22px auto 40px}header{background:linear-gradient(115deg,#132a43,#14524e);color:white;padding:24px 28px;border-radius:16px}header a{color:#b7f5df}h1{font-size:clamp(29px,6vw,44px);line-height:1.08;margin:9px 0}header p{margin:7px 0}.box{padding:22px 25px;background:white;border:1px solid #cfdee6;border-radius:14px;margin-top:14px}label,legend{font-weight:650}legend{padding:0 4px}fieldset{margin:0;border:1px solid #c8dbe0;border-radius:8px;padding:10px 13px}.radio,.consent{display:block;padding:4px 0}.field{margin:13px 0}.field label{display:block;margin-bottom:4px}.field input,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid #8aa9b8;border-radius:7px;color:inherit;background:white}input[type=radio],input[type=checkbox]{accent-color:#0a7264}small,.muted{color:#4d6779}button{font:inherit;font-weight:750;padding:9px 18px;border:0;border-radius:9px;background:#146e60;color:white;cursor:pointer}button:disabled{opacity:.6;cursor:not-allowed}a{color:#075c71}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #117d69;outline-offset:3px}.trap{position:absolute;left:-20000px;width:1px;height:1px;overflow:hidden}.alert{border-radius:8px;background:#edf7f4;padding:10px 12px}.fail{background:#fff0e9;color:#83331d}@media(max-width:500px){.box{padding:16px}header{padding:18px}}
+</style></head><body><main><header><a href="../catalog/">← Software catalog</a><h1>Contribute or get updates</h1><p>Help build VSS-IT software, or get occasional updates about projects and releases.</p></header>
+<div class="box"><noscript><p>Online submission requires JavaScript. You can <a href="mailto:tclarin@visualsec.solutions?subject=VSS-IT%20software%20inquiry">email VSS-IT directly</a>.</p></noscript>
+<form id="interest" method="post" data-endpoint="">
+<fieldset><legend>I’m interested in</legend><label class="radio"><input type="radio" name="interest" value="contributor" required checked> Becoming a contributor</label><label class="radio"><input type="radio" name="interest" value="mailing-list" required> Joining the mailing list</label><label class="radio"><input type="radio" name="interest" value="both" required> Both</label></fieldset>
+<div class="field"><label for="email">Email (required)</label><input id="email" type="email" name="email" autocomplete="email" required maxlength="254"></div>
+<div class="field"><label for="name">Name (optional)</label><input id="name" type="text" name="name" autocomplete="name" maxlength="100"></div>
+<div class="field" id="github-row"><label for="github">GitHub username (optional)</label><input id="github" type="text" name="github_username" autocomplete="off" maxlength="40" spellcheck="false" aria-describedby="github-help"><small id="github-help">For contributor inquiries, you can also tell us which project interests you below.</small></div>
+<div class="field"><label for="note">Anything else you’d like us to know? (optional)</label><textarea id="note" name="message" maxlength="1000" rows="4" placeholder="Project, skills or area of interest"></textarea><small>Do not include passwords, client information, or confidential files.</small></div>
+<div class="field" id="consent-row"><label class="consent"><input id="consent" name="mailing_consent" type="checkbox" value="yes"> I want occasional VSS-IT software updates and can unsubscribe at any time.</label></div>
+<div class="trap" aria-hidden="true"><label for="f-check">Leave blank</label><input id="f-check" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="muted">We use your details to respond to your inquiry or manage the updates you request. Applying does not grant GitHub access. A mailing-list request is not a confirmed subscription.</p>
+<p id="result" class="alert" role="status" aria-live="polite">Online delivery is not enabled yet. You can <a href="mailto:tclarin@visualsec.solutions?subject=VSS-IT%20software%20inquiry">email VSS-IT directly</a>.</p>
+<button id="submit" type="submit" disabled>Send request</button></form></div></main>
+<script>
+'use strict';
+const form=document.getElementById('interest'), send=document.getElementById('submit'), status=document.getElementById('result'), consent=document.getElementById('consent'), consentRow=document.getElementById('consent-row'), gh=document.getElementById('github'), ghRow=document.getElementById('github-row');
+const endpoint=form.dataset.endpoint;
+const ready=/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint);
+function sync(){
+ const choice=form.elements.interest.value, mailing=choice!=='contributor';
+ consent.required=mailing; consent.disabled=!mailing; consentRow.hidden=!mailing; if(!mailing) consent.checked=false;
+ gh.disabled=choice==='mailing-list'; ghRow.hidden=gh.disabled;
+}
+function announce(message,error){
+ status.hidden=false; status.classList.toggle('fail', Boolean(error)); status.textContent=message;
+}
+form.addEventListener('change', sync); sync();
+if(ready){status.hidden=true;send.disabled=false;}
+form.addEventListener('submit', async (event)=>{
+ event.preventDefault();
+ if(!ready||send.disabled||!form.reportValidity()) return;
+ const data=new FormData(form);
+ if(data.get('_gotcha')){announce('Could not send this request. Please email us directly.', true);return;}
+ send.disabled=true; announce('Sending your request…',false);
+ try{
+  const response=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:data,credentials:'omit',redirect:'error'});
+  if(!response.ok){announce(response.status===429?'Too many requests. Wait a moment or email us directly.':'Could not send your request. Please try again or email us directly.',true);return;}
+  const reply=await response.json();
+  if(reply.ok!==true){announce('Submission was not confirmed. Please email us directly.',true);return;}
+  const isMail=data.get('interest')!=='contributor';
+  form.reset();sync();announce(isMail?'Request received. Mailing-list signup is not confirmed yet.':'Request received. Thank you for your interest in contributing.',false);
+ }catch{announce('Delivery could not be confirmed. If you need a reply, email us directly.',true);}
+ finally{send.disabled=false;}
+});
+</script></body></html>
